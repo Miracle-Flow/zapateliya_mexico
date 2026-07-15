@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+/* ─── Zapatería México Palette ───────────────────────────── */
+@theme {
+  /* dark tones (hero, footer) */
+  --color-w-dark:   #24150a;
+  --color-w-brown:  #3a2412;
+
+  /* bright base */
+  --color-w-cream:  #f8f0e1;
+  --color-w-paper:  #fffaf0;
+
+  /* accents */
+  --color-w-saddle: #8b4513;
+  --color-w-gold:   #b97a18;
+  --color-w-red:    #b5382d;
+  --color-w-green:  #2e5e3f;
+  --color-w-tan:    #7a5a35;
+  --color-w-pink:   #e9b8a6;
+
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body:    'Inter', system-ui, sans-serif;
+}
+
+/* ─── Base ───────────────────────────────────────────────── */
+:root {
+  --background: #f8f0e1;
+  --foreground: #24150a;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* ─── Typography helpers ─────────────────────────────────── */
+.font-display { font-family: var(--font-display); }
+
+/* ─── Subtle paper grain on light sections ───────────────── */
+.paper-grain {
+  background-image:
+    radial-gradient(rgba(139, 69, 19, 0.045) 1px, transparent 1px);
+  background-size: 5px 5px;
+}
+
+/* ─── Photo frame (slightly imperfect, like a taped print) ─ */
+.photo-frame {
+  background: var(--color-w-paper);
+  border: 1px solid rgba(36, 21, 10, 0.14);
+  box-shadow:
+    0 1px 2px rgba(36, 21, 10, 0.10),
+    0 10px 24px -12px rgba(36, 21, 10, 0.28);
+}
+
+/* ─── Missing-photo fallback ─────────────────────────────── */
+.photo-fallback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  height: 100%;
+  padding: 1rem;
+  text-align: center;
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      rgba(139, 69, 19, 0.05),
+      rgba(139, 69, 19, 0.05) 10px,
+      transparent 10px,
+      transparent 20px
+    ),
+    #f1e5cf;
+}
+
+/* ─── Ticker marquee ─────────────────────────────────────── */
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.ticker-track {
+  display: inline-flex;
+  white-space: nowrap;
+  animation: ticker 28s linear infinite;
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track { animation: none; }
+}
+
+/* ─── Scrollbar ──────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #f8f0e1; }
+::-webkit-scrollbar-thumb { background: #8b4513; border-radius: 3px; }
